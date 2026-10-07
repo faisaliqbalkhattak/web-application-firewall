@@ -1,0 +1,1676 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Warsaw}
+\usecolortheme{owl}
+
+% Required packages
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usepackage{pgf}
+\usepackage{pgffor}
+\usepackage{pgfmath}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\graphicspath{{./}{./presentation/}}
+
+% Add footer template
+\setbeamertemplate{footline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm]{structure}%
+        \textcolor{cyberblue}{\faGithub\, faisaliqbalkhattak \hfill School of Electrical Engineering and Computer Science (SEECS)}%
+    \end{beamercolorbox}%
+}
+
+\usetikzlibrary{patterns,backgrounds,shapes.geometric,decorations.pathmorphing,calc,shadows}
+
+% Custom colors for cybersecurity theme
+\definecolor{cyberdark}{RGB}{28,28,36}
+\definecolor{cyberblue}{RGB}{0,191,255}
+\definecolor{cybergreen}{RGB}{50,205,50}
+
+% Background and theme settings
+\setbeamercolor{background canvas}{bg=cyberdark}
+\setbeamercolor{title}{fg=cyberblue}
+\setbeamercolor{frametitle}{fg=cyberblue}
+\setbeamercolor{normal text}{fg=white}
+
+% Custom TikZ styles with reduced opacity
+\tikzset{
+    binary/.style={font=\tiny\ttfamily},
+    dense binary/.style={font=\tiny\ttfamily},
+    matrix/.style={opacity=0.1},
+    cyber node/.style={draw=cyberblue,thick,fill=cyberdark,opacity=0.3},
+    cyber line/.style={cyberblue,thick,opacity=0.2},
+    math line/.style={cybergreen,thick,opacity=0.15}
+}
+
+\begin{document}
+
+% Title page
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Binary Wave Pattern
+        \foreach \x in {-8,-7.8,...,8} {
+                \node[binary,text=cyberblue,opacity=0.3]
+                at (\x,{2*sin(\x*20)}) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                    \node[binary,text=cybergreen,opacity=0.3]
+                                    at ({(\i+0.5)*3},{(\j+0.5)*2}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1.8cm}
+        {\Huge\textbf{CyberSentinel AI}}
+        \vspace{0.5cm}
+
+        \textcolor{cybergreen}{
+            \Large Intelligent Web Application Firewall
+        }
+
+        \vspace{0.4cm}
+        {\Large\textcolor{cyberblue}{Where AI Meets Security: Defending the Digital Frontier}}
+
+        \vspace*{\fill}
+        \vspace{-0.02\paperheight}  % Position exactly 2% above bottom
+        {\normalsize Presented by \hspace{1em} \large Faisal Iqbal (bese-14)}
+
+    \end{center}
+\end{frame}
+
+% Agenda slide
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \forle arroeach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{Agenda}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] Intro to Me
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] Project Overview
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] Attack Types \& Prevention Techniques
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] Feature Extraction \& Model Training
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] Future Work
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] Q\&A
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+%1 MY INTRO
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{0.8cm}
+        {\Huge\textbf{\textcolor{cyberblue}{About Me}}}
+    \end{center}
+
+    \vspace{0.5cm}
+
+    \begin{columns}
+        \begin{column}{0.65\textwidth}
+            \begingroup
+            \color{white}
+
+            \fcolorbox{cyberblue}{cyberdark}{\begin{minipage}{0.9\textwidth}
+                    \centering
+                    \textbf{\Large I am Faisal Iqbal}\\
+                    \vspace{0.2cm}
+                    \textbf{Student of Software Engineering} 2nd year at SEECS\\
+                    Working on this WAF project for the last 4 weeks
+                \end{minipage}}
+
+            \vspace{0.2cm}
+
+            \vspace{0.2cm}
+
+            \endgroup
+        \end{column}
+        \begin{column}{0.3\textwidth}
+            \includegraphics[width=\textwidth]{mypic.jpeg}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Project Overview slide
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{Project Overview}}
+        \vspace{0.8cm}
+
+        \textcolor{white}{
+            \begin{itemize}
+                \item \textbf{Objective:} Develop an AI-powered Web Application Firewall (WAF)\\to detect and prevent web-based attacks
+                      \vspace{0.4cm}
+                \item \textbf{Current Status:}
+                      
+                    \begin{itemize}
+                          \item[\textcolor{cybergreen}{$\checkmark$}] Dataset finalized | 52 Features extracted from HTTP requests
+                          \item[\textcolor{cybergreen}{$\checkmark$}] Algorithm for Anomaly detection implemented
+                          \item[\textcolor{cyberblue}{$\rightarrow$}] ML Models Training in progress
+                          \item[\textcolor{white}{$\circ$}] Frontend development planned for future work
+                      \end{itemize}
+            \end{itemize}
+        }
+    \end{center}
+\end{frame}
+
+% Slide 3 - WAF Market Value & Business Opportunity
+\begin{frame}
+    \frametitle{\textcolor{cyberblue}{WAF Market Value \& Business Opportunity}}
+
+    \begin{columns}[T]
+        \begin{column}{0.65\textwidth}
+            \color{white}
+            \begin{itemize}
+                \item[] \textcolor{cybergreen}{$\blacktriangleright$} \textbf{Market Value:} \$7.33B in 2024, projected to \$25.78B by 2032 (CAGR 17.0\%)
+                      \vspace{0.2cm}
+
+                \item[] \textcolor{cybergreen}{$\blacktriangleright$} \textbf{Lucrative Market:} Booming global WAF market offers high revenue potential
+                      \vspace{0.2cm}
+
+                \item[] \textcolor{cybergreen}{$\blacktriangleright$} \textbf{Licensing Strategy:} Successfully designed WAF can be licensed to firms in Pakistan
+                      \vspace{0.2cm}
+
+                \item[] \textcolor{cybergreen}{$\blacktriangleright$} \textbf{Profit Potential:} Sell to enterprises, securing data for banks, e-commerce
+                      \vspace{0.2cm}
+
+                \item[] \textcolor{cybergreen}{$\blacktriangleright$} \textbf{Competitive Edge:} Advanced ML and 100\% detection accuracy drive market leadership
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.35\textwidth}
+            \begin{tikzpicture}
+                % Simple bar chart for market growth
+                \draw[white, thick] (0,0) -- (4,0) -- (4,5) -- (0,5) -- cycle; % Border
+
+                % Y-axis labels
+                \node[white, left] at (0,0) {0};
+                \node[white, left] at (0,1) {5};
+                \node[white, left] at (0,2) {10};
+                \node[white, left] at (0,3) {15};
+                \node[white, left] at (0,4) {20};
+                \node[white, left] at (0,5) {25B};
+
+                % Light grid lines
+                \draw[white, opacity=0.3] (0,1) -- (4,1);
+                \draw[white, opacity=0.3] (0,2) -- (4,2);
+                \draw[white, opacity=0.3] (0,3) -- (4,3);
+                \draw[white, opacity=0.3] (0,4) -- (4,4);
+
+                % Bars for market size with gradient
+                \shade[top color=cyberblue, bottom color=cyberblue!30] (0.5,0) rectangle (1.5,1.5); % 2024: $7.33B
+                \shade[top color=cyberblue, bottom color=cyberblue!30] (1.5,0) rectangle (2.5,3); % 2028: $15B
+                \shade[top color=cyberblue, bottom color=cyberblue!30] (2.5,0) rectangle (3.5,5); % 2032: $25.78B
+
+                % Value labels on top of bars
+                \node[white] at (1,1.8) {$7.33$B};
+                \node[white] at (2,3.3) {$15$B};
+                \node[white] at (3,5.3) {$25.78$B};
+
+                % X-axis labels
+                \node[white] at (1,-.5) {2024};
+                \node[white] at (2,-.5) {2028};
+                \node[white] at (3,-.5) {2032};
+
+                % Title
+                \node[white] at (2,-1.2) {Market Growth (USD)};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%slide 4 - Datasets Used
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{Datasets Used}}
+        \vspace{0.8cm}
+
+        \textcolor{white}{
+            \begin{itemize}
+                \item \textbf{Two Primary Datasets:}
+                      \begin{itemize}
+                          \item[\textcolor{cybergreen}{$\blacktriangleright$}] CSIC 2010
+                                \begin{itemize}
+                                    \item HTTP requests labeled normal/anomalous
+                                    \item Ideal for WAF training
+                                \end{itemize}
+                                \vspace{0.4cm}
+                          \item[\textcolor{cyberblue}{$\blacktriangleright$}] CIC-IDS 2017
+                                \begin{itemize}
+                                    \item Captures diverse web attacks
+                                    \item Enables robust model training
+                                \end{itemize}
+                      \end{itemize}
+                      \vspace{0.4cm}
+                \item These datasets ensure comprehensive attack coverage
+            \end{itemize}
+        }
+    \end{center}
+\end{frame}
+
+
+%slide 2 - Main Features - Detection
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Main Features - Detection}}}
+        \vspace{0.8cm}
+
+
+     \begin{itemize}
+           
+        \item \textbf{Advanced Protection Systems}
+              \begin{itemize}
+                  \item Signature Detection: Finds known attacks using patterns
+                  \item Machine Learning: Spots new threats with trained models
+                  \item Feature Extraction: Uses 52 features like URL length
+                  \item Real-time API: Predicts if requests are bad instantly
+                  \item Attack Coverage: Blocks SQLi, XSS, RCE, and 7 more
+              \end{itemize}
+
+     \end{itemize}
+    \end{center}
+\end{frame}
+
+%slide 3 - Main Features - Deployment & Updates
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Main Features - Deployment \& Updates}}}
+        \vspace{0.8cm}
+
+
+     \begin{itemize}
+           
+        \item \textbf{Operations \& Maintenance}
+              \begin{itemize}
+                  \item Docker Deployment: Runs WAF in easy-to-use containers
+                  \item Feedback Loop: Improves models with user feedback
+                  \item Scheduled Updates: Updates attack patterns daily
+                  \item Nginx Proxy: Routes traffic for fast processing
+              \end{itemize}
+
+     \end{itemize}
+    \end{center}
+\end{frame}
+
+
+
+%slide 5 - Feature Extraction
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{Feature Extraction}}
+        \vspace{0.8cm}
+
+        \textcolor{white}{
+            \begin{itemize}
+                \item Extracting \textbf{52 distinct features} from HTTP requests \vspace{0.4cm}
+                \item \textbf{Key Features Include:}
+                      \begin{itemize}
+                          \item[\textcolor{cybergreen}{$\bullet$}] URL length and entropy
+                          \item[\textcolor{cybergreen}{$\bullet$}] Special character ratios
+                          \item[\textcolor{cybergreen}{$\bullet$}] Query parameter count
+                          \item[\textcolor{cybergreen}{$\bullet$}] Attack pattern matches
+                      \end{itemize}
+                      \vspace{0.4cm}
+                \item These features significantly enhance detection of malicious requests
+            \end{itemize}
+        }
+    \end{center}
+\end{frame}
+
+
+
+%slide 6 - Signature-Based Detection
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{Signature-Based Detection}}
+        \vspace{0.8cm}
+
+        \textcolor{white}{
+            \begin{itemize}
+                \item \textbf{Detection System:}
+                      \begin{itemize}
+                          \item[\textcolor{cybergreen}{$\bullet$}] Uses \texttt{is\_anomalous} function
+                          \item[\textcolor{cybergreen}{$\bullet$}] Detects patterns like \texttt{SELECT} (SQLi) or \texttt{<script>}
+                      \end{itemize}
+                      \vspace{0.4cm}
+                \item \textbf{Testing Results:}
+                      \begin{itemize}
+                          \item[\textcolor{cyberblue}{$\checkmark$}] 373 comprehensive test cases
+                          \item[\textcolor{cyberblue}{$\checkmark$}] Includes malicious patterns \& benign requests
+                          \item[\textcolor{cyberblue}{$\checkmark$}] 100\% pass rate achieved
+                      \end{itemize}
+            \end{itemize}
+        }
+    \end{center}
+\end{frame}
+
+
+
+
+%slide 7 - Attack Types Part 1
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{0.5cm}
+        {\Huge\textbf{Attack Types \& Prevention Techniques}}
+        \vspace{0.6cm}
+
+        \textcolor{white}{
+            \begin{itemize}
+                \item \textbf{SQL Injection (SQLi)}
+                      \begin{itemize}
+                          \item Description: Malicious SQL queries to manipulate databases
+                          \item Detection: Check for SQL keywords (SELECT, INSERT, UPDATE)
+                          \item Example: \texttt{patterns = ["UNION", "OR 1=1"]}
+                      \end{itemize}
+            \end{itemize}
+        }
+    \end{center}
+\end{frame}
+
+%slide 8 - Attack Types Part 2
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{itemize}
+        \item \textbf{Cross-Site Scripting (XSS)}
+              \begin{itemize}
+                  \item Description: Injecting malicious scripts into web pages
+                  \item Detection: Search for script tags and event handlers
+                  \item Example: \texttt{patterns = [``<script>'', ``onerror='']}
+              \end{itemize}
+
+        \item \textbf{Command Injection}
+              \begin{itemize}
+                  \item Description: Executing arbitrary commands on the server
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%slide 9 - Attack Types Part 3
+\begin{frame}[plain]
+
+    \frametitle{\Large Attack Types \& Prevention Techniques}
+
+    \begin{itemize}
+        \item \textbf{Command Injection (continued)}
+              \begin{itemize}
+                  \item Detection: Look for shell special characters
+                  \item Example: \texttt{patterns = [``|'', ``;'', ``\&\&'', ``\`'']}
+                  \item Also: Check for \texttt{system()} and \texttt{exec()} functions
+              \end{itemize}
+
+        \item \textbf{Path Traversal}
+              \begin{itemize}
+                  \item Description: Accessing files outside the web root
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%slide 10 - Attack Types Part 4
+\begin{frame}[plain]
+    \frametitle{\Large Attack Types \& Prevention Techniques}
+
+    \begin{itemize}
+        \item \textbf{Path Traversal (continued)}
+              \begin{itemize}
+                  \item Detection: Search for directory traversal sequences
+                  \item Example: \texttt{patterns = [``../'', ``..\\'']}
+                  \item Also check for sensitive files: \texttt{``/etc/passwd''}
+              \end{itemize}
+
+        \item \textbf{Server-Side Request Forgery (SSRF)}
+              \begin{itemize}
+                  \item Description: Making the server send requests to internal services
+                  \item Detection: Block requests to internal IPs and localhost
+              \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%slide 1 - HTTP Request & Feature Extraction
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Pipeline --- HTTP Request \& Feature Extraction}}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Captures incoming HTTP requests from clients}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Extracts 52 features: URL length, entropy, special chars}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Analyzes request structure and query parameters}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Prepares data for labeling and model training}
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+
+%slide  extracted feature snippets 
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Features Extraction}}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+        \item \textbf{Feature Extraction}
+              \begin{itemize}
+                  \item URL length and entropy calculation
+                  \item Special character ratios
+                  \item Attack pattern matching
+                  \item Request structure analysis
+              \end{itemize}
+              \vspace{0.4cm}
+
+        \item \textbf{Feature Extraction Example}
+              \begin{itemize}
+                  \item \texttt{url\_length = len(url)}
+                  \item \texttt{entropy = calculate\_entropy(url)}
+                  \item \texttt{special\_ratio = special\_chars / total\_chars}
+                  \item \texttt{pattern\_match = check\_attack\_patterns(url)}
+              \end{itemize}
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+
+
+
+
+%slide 2 - Labeling
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Simplified background pattern
+        \foreach \i in {0,...,30} {
+                \foreach \j in {0,...,10} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*1.0-10,-\j*1.0+5) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Simplified network pattern
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Pipeline --- Labeling}}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Labels requests as malicious or benign}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{The labeling algorithm checked for 373 test cases | 100\% accuracy}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Uses CSIC 2010 and CIC-IDS 2017 datasets}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Matches patterns like ``SELECT'' for SQLi, ``<script>'' for XSS}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Ensures accurate ground truth for model training}
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+%slide models to be used 
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Machine learning Models suggested}}}
+        \vspace{0.8cm}
+
+
+     \begin{itemize}
+           
+        \item \textbf{Models}
+              \begin{itemize}
+                  \item CNN: For pattern recognition in request content
+                  \item Random Forest: For accurate classification of attack types
+                  \item Isolation Forest: For identifying anomalous requests
+              \end{itemize}
+
+     \end{itemize}
+    \end{center}
+\end{frame}
+
+
+%slide 3 - Model Training
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Pipeline --- Model Training}}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Trains multiple models: Random Forest, CNN, and Isolation Forest}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Random Forest multiple decision trees on test data}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{CNN identifies complex patterns in network traffic}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Isolation Forest detects anomalies and zero-day attacks}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Model performance evaluated with precision, recall, and F1-score}
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+%slide 4 - Server Setup
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Simplified background pattern
+        \foreach \i in {0,...,30} {
+                \foreach \j in {0,...,10} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*1.0-10,-\j*1.0+5) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Simplified network pattern
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Pipeline --- Server Setup}}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{FastAPI-based RESTful API for WAF services}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Containerized with Docker for easy deployment}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{NGINX used as reverse proxy for performance}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Automatic signature updates via scheduled tasks}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Comprehensive logging for audit and debugging}
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+
+
+
+
+%slide Docker Implementation
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Simplified background pattern
+        \foreach \i in {0,...,30} {
+                \foreach \j in {0,...,10} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*1.0-10,-\j*1.0+5) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Simplified network pattern
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Docker Implementation \& Deployment}}}
+        \vspace{1cm}
+
+        \begin{columns}[T]
+            \begin{column}{0.48\textwidth}
+                \begin{itemize}
+                    \item[\textcolor{cybergreen}{$\bullet$}] \textcolor{white}{Docker isolates WAF components (TensorFlow, Nginx, Redis) for consistent deployment}
+                          \vspace{0.5cm}
+
+                    \item[\textcolor{cybergreen}{$\bullet$}] \textcolor{white}{Dockerfile builds app, trains models, exposes port 8000 for API}
+                          \vspace{0.5cm}
+
+                    \item[\textcolor{cybergreen}{$\bullet$}] \textcolor{white}{Docker-compose scales 3 WAF replicas, maps data volumes, ports}
+                \end{itemize}
+            \end{column}
+            \begin{column}{0.48\textwidth}
+                \begin{itemize}
+                    \item[\textcolor{cybergreen}{$\bullet$}] \textcolor{white}{Nginx reverse proxy enhances security, load balances, limits rate (100r/s)}
+                          \vspace{0.5cm}
+
+                    \item[\textcolor{cybergreen}{$\bullet$}] \textcolor{white}{serve.py exposes the API endpoint, testing, ensure accurate attack detection}
+                \end{itemize}
+
+                % Simple Docker container illustration
+                \begin{tikzpicture}
+                    \draw[white, thick] (-2,-0.5) rectangle (2,0.5);
+                    \node[white] at (0,0) {\texttt{WAF Container}};
+                    \draw[cyberblue, ->, thick] (-2.5,0) -- (-2,0);
+                    \draw[cybergreen, ->, thick] (2,0) -- (2.5,0);
+                \end{tikzpicture}
+            \end{column}
+        \end{columns}
+    \end{center}
+\end{frame}
+
+
+
+%slide tools used 
+\begin{frame}[plain]
+
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Tools Used}}}
+        \vspace{0.8cm}
+
+
+     \begin{itemize}
+           
+        \item \textbf{Development Stack}
+              \begin{itemize}
+                  \item Python for coding the WAF
+                  \item pandas for data reading/writing, scikit-learn for models
+                  \item TensorFlow, CUDA for GPU model training
+                  \item Docker, nginx, redis for server setup
+                  \item FastAPI for API, pytest for testing
+              \end{itemize}
+
+     \end{itemize}
+    \end{center}
+\end{frame}
+
+%slide 17
+% Future Work slide
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Minimal background pattern
+        \node[binary,text=cybergreen,opacity=0.3] at (-8,6) {0};
+        \node[binary,text=cybergreen,opacity=0.3] at (8,6) {1};
+        \node[binary,text=cyberblue,opacity=0.3] at (-8,-6) {1};
+        \node[binary,text=cyberblue,opacity=0.3] at (8,-6) {0};
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Future Work}}}
+        \vspace{1cm}
+
+        \begin{columns}[T]
+            \begin{column}{0.48\textwidth}
+                \textbf{\textcolor{cybergreen}{Frontend Development}}
+                \begin{itemize}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Real-time attack monitoring dashboard}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Attack visualization and analytics}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Threat pattern analysis}
+                \end{itemize}
+                \vspace{0.5cm}
+
+                \textbf{\textcolor{cybergreen}{Configuration Management}}
+                \begin{itemize}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Configuration management interface}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Custom rule creation and testing}
+                \end{itemize}
+            \end{column}
+            \begin{column}{0.48\textwidth}
+                \textbf{\textcolor{cybergreen}{Security Enhancements}}
+                \begin{itemize}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Automated signature updates}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{Zero-day attack detection}
+                    \item[{\textcolor{cybergreen}{$\bullet$}}] \textcolor{white}{WAF self-protection mechanisms}
+                \end{itemize}
+            \end{column}
+        \end{columns}
+    \end{center}
+\end{frame}
+
+%slide 5 - Results and Evaluation
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.9] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary pattern
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue) in 3 columns with 4 circles each
+        \foreach \col in {-6,0,6} {
+                \foreach \row in {-6,-2,2,6} {
+                        \foreach \radius in {0,0.2,...,1} {
+                                \foreach \angle in {0,30,...,330} {
+                                        \node[binary,text=cyberblue,opacity=0.3]
+                                        at ({\col+\radius*cos(\angle)},{\row+\radius*sin(\angle)}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                    }
+                            }
+                    }
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+    \end{tikzpicture}
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{performance Goals}}}
+        \vspace{0.8cm}
+
+        \begin{itemize}
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{100\% accuracy detecting known attack patterns}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{above 90\% detection rate for zero-day attacks}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Average response time under milliseconds}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{False positive rate under 0.1\%}
+                  \vspace{0.5cm}
+
+            \item[\textcolor{cybergreen}{$\blacktriangleright$}] \textcolor{white}{Successfully deployed in production environment}
+        \end{itemize}
+    \end{center}
+\end{frame}
+
+
+
+
+
+
+%slide 19
+% Thank You slide
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dense background binary pattern (increased density)
+        \foreach \i in {0,...,90} {
+                \foreach \j in {0,...,30} {
+                        \node[binary,text=cybergreen,opacity=0.2]
+                        at (\i*0.5-10,-\j*0.5+8) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Circle Pattern (blue)
+        \foreach \angle in {0,10,...,350} {
+                \foreach \radius in {2,2.2,...,3} {
+                        \node[binary,text=cyberblue,opacity=0.3]
+                        at ({\radius*cos(\angle)},{\radius*sin(\angle)}) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+
+        % Binary Hexagon Pattern (green)
+        \foreach \i in {0,...,5} {
+                \foreach \r in {0,0.2,...,1} {
+                        \node[binary,text=cybergreen,opacity=0.25]
+                        at ({(\r+3)*cos(\i*60+30)},{(\r+3)*sin(\i*60+30)}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                    }
+            }
+
+        % Binary Wave Pattern
+        \foreach \x in {-8,-7.8,...,8} {
+                \node[binary,text=cyberblue,opacity=0.3]
+                at (\x,{2*sin(\x*20)}) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+            }
+
+        % Network Grid with Binary Nodes
+        \begin{scope}[opacity=0.15]
+            \foreach \i in {-2,...,2} {
+                    \foreach \j in {-2,...,2} {
+                            \node[cyber node,circle,minimum size=0.5cm] at ({\i*3},{\j*2}) {};
+                            \node[binary,text=cyberblue,opacity=0.4] at ({\i*3},{\j*2}) {%
+                                \pgfmathrandominteger{\result}{0}{1}\result%
+                            };
+                            \ifnum\j<2
+                                \ifnum\i<2
+                                    \draw[math line] ({\i*3},{\j*2}) -- ({(\i+1)*3},{(\j+1)*2});
+                                    \node[binary,text=cybergreen,opacity=0.3]
+                                    at ({(\i+0.5)*3},{(\j+0.5)*2}) {%
+                                            \pgfmathrandominteger{\result}{0}{1}\result%
+                                        };
+                                \fi
+                            \fi
+                        }
+                }
+        \end{scope}
+
+        % Binary Diamond Patterns
+        \foreach \i in {-3,...,3} {
+                \foreach \j in {0,...,2} {
+                        \node[binary,text=cybergreen,opacity=0.3]
+                        at (\i,{\j+abs(\i)/2}) {%
+                            \pgfmathrandominteger{\result}{0}{1}\result%
+                        };
+                    }
+            }
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1.5cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Thank You}}}
+        \vspace{1cm}
+
+        {\Large\textcolor{white}{For questions and feedback:}}
+        \vspace{0.8cm}
+
+        \begin{tabular}{c}
+            \textcolor{cybergreen}{\Large\faUser} \ \textcolor{white}{\Large{faisaliqbal}}                  \\
+            \vspace{0.5cm}                                                                                  \\
+            \textcolor{cybergreen}{\Large\faGithub} \ \textcolor{white}{\Large{GitHub: faisaliqbalkhattak}} \\
+            \vspace{0.5cm}                                                                                  \\
+            \textcolor{cybergreen}{\Large\faUniversity} \ \textcolor{white}{\Large{School of Electrical Engineering and Computer Science (SEECS)}}
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+\end{document}

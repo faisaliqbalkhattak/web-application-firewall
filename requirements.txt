@@ -1,0 +1,12 @@
+pandas==2.2.2              # Data manipulation and analysis
+scikit-learn==1.5.0        # Machine learning algorithms and tools
+tensorflow==2.16.1         # Deep learning framework
+fastapi==0.110.0           # Web API framework for building APIs
+uvicorn[standard]==0.29.0  # ASGI server for FastAPI
+joblib==1.4.2              # Serialization and parallelization for Python objects
+pytest==8.3.2              # Testing framework for Python
+pyshark==0.6               # Packet capture (pcap) parsing using tshark
+pydantic==2.7.4            # Data validation and settings management using Python type annotations
+python-json-logger==2.0.7  # JSON logging for Python's standard logging
+schedule==1.2.2            # Job scheduling for periodic tasks
+requests==2.31.0           # HTTP requests library

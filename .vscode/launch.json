@@ -1,0 +1,83 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Process PCAP",
+      "type": "python",
+      "request": "launch",
+      "module": "src.data.process_pcap",
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    },
+    {
+      "name": "Python: Make Labels",
+      "type": "python",
+      "request": "launch",
+      "module": "src.data.make_labels",
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    },
+    {
+      "name": "Python: Build Features",
+      "type": "python",
+      "request": "launch",
+      "module": "src.features.build_features",
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    },
+    {
+      "name": "Python: Train RF",
+      "type": "python",
+      "request": "launch",
+      "module": "src.models.train_rf",
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    },
+    {
+      "name": "Python: Train CNN",
+      "type": "python",
+      "request": "launch",
+      "module": "src.models.train_cnn",
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    },
+    {
+      "name": "Python: Train Isolation Forest",
+      "type": "python",
+      "request": "launch",
+      "module": "src.models.train_isolation_forest",
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    },
+    {
+      "name": "Python: Serve API",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["src.api.serve:app", "--host", "0.0.0.0", "--port", "8000"],
+      "console": "integratedTerminal",
+      "python": "/home/faisal/myenv/bin/python3.13",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}:${env:PYTHONPATH}"
+      }
+    }
+  ]
+}

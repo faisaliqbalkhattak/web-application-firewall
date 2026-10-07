@@ -1,0 +1,918 @@
+\documentclass[aspectratio=43]{beamer}
+\usetheme{Warsaw}
+
+% Required packages
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usepackage{pgf}
+\usepackage{pgfmath}
+\usepackage{amsmath}
+\usepackage{amssymb}  % For mathematical symbols
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{unicode-math}  % For Unicode math symbols
+\graphicspath{{./}{./presentation/}}
+
+% Set page geometry for portrait brochure
+\geometry{paperwidth=210mm, paperheight=297mm, margin=15mm}
+
+% Add footer template
+\setbeamertemplate{footline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm]{structure}%
+        \textcolor{cyberblue}{\faGithub\, faisaliqbalkhattak \hfill SEECS - NUST}%
+    \end{beamercolorbox}%
+}
+
+\usetikzlibrary{patterns,backgrounds,shapes.geometric,decorations.pathmorphing,calc,shadows}
+
+% Custom colors for cybersecurity theme
+\definecolor{cyberdark}{RGB}{28,28,36}
+\definecolor{cyberblue}{RGB}{0,191,255}
+\definecolor{cybergreen}{RGB}{50,205,50}
+\definecolor{cyberred}{RGB}{255,69,0}
+
+% Background and theme settings
+\setbeamercolor{background canvas}{bg=cyberdark}
+\setbeamercolor{title}{fg=cyberblue}
+\setbeamercolor{frametitle}{fg=cyberblue}
+\setbeamercolor{normal text}{fg=white}
+
+% Custom TikZ styles with reduced opacity
+\tikzset{
+    binary/.style={font=\tiny\ttfamily},
+    dense binary/.style={font=\tiny\ttfamily},
+    matrix/.style={opacity=0.1},
+    cyber node/.style={draw=cyberblue,thick,fill=cyberdark,opacity=0.3},
+    cyber line/.style={cyberblue,thick,opacity=0.2},
+    math line/.style={cybergreen,thick,opacity=0.15}
+}
+
+\begin{document}
+
+% Front Cover - Title Page
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Dark overlay with binary patterns
+        \fill[cyberdark,opacity=0.95] (current page.south west) rectangle (current page.north east);
+
+        % Dense background binary matrix (using safe characters)
+        \foreach \i in {0,2,...,120} {
+            \foreach \j in {0,2,...,150} {
+                \pgfmathrandominteger{\pattern}{1}{20}
+                \ifnum\pattern<15
+                    \node[binary,text=cybergreen,opacity=0.08]
+                    at (\i*0.18-10.8,-\j*0.12+18) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\pattern=15
+                    \node[font=\tiny,text=cyberblue,opacity=0.12] at (\i*0.18-10.8,-\j*0.12+18) {$\pi$};
+                \fi
+                \ifnum\pattern=16
+                    \node[font=\tiny,text=cybergreen,opacity=0.10] at (\i*0.18-10.8,-\j*0.12+18) {$e$};
+                \fi
+                \ifnum\pattern=17
+                    \node[font=\tiny,text=cyberblue,opacity=0.11] at (\i*0.18-10.8,-\j*0.12+18) {$\phi$};
+                \fi
+                \ifnum\pattern=18
+                    \node[font=\tiny,text=cybergreen,opacity=0.09] at (\i*0.18-10.8,-\j*0.12+18) {$\lambda$};
+                \fi
+                \ifnum\pattern=19
+                    \node[font=\tiny,text=cyberblue,opacity=0.08] at (\i*0.18-10.8,-\j*0.12+18) {$\sigma$};
+                \fi
+                \ifnum\pattern=20
+                    \node[font=\tiny,text=cybergreen,opacity=0.10] at (\i*0.18-10.8,-\j*0.12+18) {$\alpha$};
+                \fi
+            }
+        }
+
+        % Mathematical formulas overlay (using supported symbols)
+        \foreach \i in {0,3,...,25} {
+            \foreach \j in {0,4,...,20} {
+                \pgfmathrandominteger{\mathtype}{1}{10}
+                \ifnum\mathtype=1
+                    \node[font=\tiny,text=cyberblue,opacity=0.18] at (\i*0.7-8.75,-\j*0.7+7) {$\sigma(Wx+b)$};
+                \fi
+                \ifnum\mathtype=2
+                    \node[font=\tiny,text=cybergreen,opacity=0.15] at (\i*0.7-8.75,-\j*0.7+7) {$\sum w_i x_i$};
+                \fi
+                \ifnum\mathtype=3
+                    \node[font=\tiny,text=cyberblue,opacity=0.16] at (\i*0.7-8.75,-\j*0.7+7) {$\max(0,x)$};
+                \fi
+                \ifnum\mathtype=4
+                    \node[font=\tiny,text=cybergreen,opacity=0.14] at (\i*0.7-8.75,-\j*0.7+7) {$e^{-x^2}$};
+                \fi
+                \ifnum\mathtype=5
+                    \node[font=\tiny,text=cyberblue,opacity=0.17] at (\i*0.7-8.75,-\j*0.7+7) {$\theta = \theta - \alpha$};
+                \fi
+                \ifnum\mathtype=6
+                    \node[font=\tiny,text=cybergreen,opacity=0.13] at (\i*0.7-8.75,-\j*0.7+7) {$\frac{1}{1+e^{-x}}$};
+                \fi
+                \ifnum\mathtype=7
+                    \node[font=\tiny,text=cyberblue,opacity=0.15] at (\i*0.7-8.75,-\j*0.7+7) {$\frac{e^{x_i}}{\sum e^{x_j}}$};
+                \fi
+                \ifnum\mathtype=8
+                    \node[font=\tiny,text=cybergreen,opacity=0.16] at (\i*0.7-8.75,-\j*0.7+7) {$-\sum p \log q$};
+                \fi
+                \ifnum\mathtype=9
+                    \node[font=\tiny,text=cyberblue,opacity=0.14] at (\i*0.7-8.75,-\j*0.7+7) {$\int x f(x) dx$};
+                \fi
+                \ifnum\mathtype=10
+                    \node[font=\tiny,text=cybergreen,opacity=0.12] at (\i*0.7-8.75,-\j*0.7+7) {$P(A|B)$};
+                \fi
+            }
+        }
+
+        % Security lock patterns (using safe symbols)
+        \foreach \i in {-2,...,2} {
+            \foreach \j in {-2,...,2} {
+                \node[font=\tiny,text=cyberred,opacity=0.15] 
+                at ({\i*3+0.5*sin(\i*90)},{\j*2.5+0.3*cos(\j*60)}) {[\#]};
+            }
+        }
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{2cm}
+        {\Huge\textbf{\textcolor{cyberblue}{CyberSentinel AI}}}
+        
+        \vspace{0.8cm}
+        {\Large\textcolor{cybergreen}{Intelligent Web Application Firewall}}
+        
+        \vspace{0.5cm}
+        {\large\textcolor{white}{Next-Generation AI-Powered Cybersecurity}}
+        
+        \vspace{1.5cm}
+        \begin{tikzpicture}
+            \draw[cyberblue,thick,rounded corners=10pt] (-3,-1.5) rectangle (3,1.5);
+            \fill[cyberblue,opacity=0.1,rounded corners=10pt] (-3,-1.5) rectangle (3,1.5);
+            \node[white,align=center] at (0,0.5) {\Large\textbf{Protecting Digital Assets}};
+            \node[cybergreen,align=center] at (0,-0.5) {\large with Advanced AI Detection};
+        \end{tikzpicture}
+        
+        \vspace{1cm}
+        {\normalsize\textcolor{white}{Developed by \textbf{Faisal Iqbal (BESE-14)}}}
+        
+        \vspace{0.3cm}
+        {\small\textcolor{cyberblue}{School of Electrical Engineering \& Computer Science}}
+        {\small\textcolor{cyberblue}{National University of Sciences \& Technology}}
+    \end{center}
+\end{frame}
+
+% Page 2 - Project Overview
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background pattern (simplified)
+        \fill[cyberdark,opacity=0.95] (current page.south west) rectangle (current page.north east);
+        
+        % Simplified background pattern
+        \foreach \i in {0,4,...,100} {
+            \foreach \j in {0,4,...,120} {
+                \pgfmathrandominteger{\patterntype}{1}{10}
+                \ifnum\patterntype<8
+                    \node[binary,text=cybergreen,opacity=0.06]
+                    at (\i*0.22-11,-\j*0.18+10.8) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\patterntype=8
+                    \node[font=\tiny,text=cyberblue,opacity=0.10] at (\i*0.22-11,-\j*0.18+10.8) {$\pi$};
+                \fi
+                \ifnum\patterntype=9
+                    \node[font=\tiny,text=cybergreen,opacity=0.09] at (\i*0.22-11,-\j*0.18+10.8) {$\lambda$};
+                \fi
+                \ifnum\patterntype=10
+                    \node[font=\tiny,text=cyberblue,opacity=0.08] at (\i*0.22-11,-\j*0.18+10.8) {$\phi$};
+                \fi
+            }
+        }
+    \end{tikzpicture}
+
+
+    \begin{center}
+        \vspace{1cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Project Overview}}}
+        \vspace{0.8cm}
+    \end{center}
+
+    \begin{minipage}{\textwidth}
+        \color{white}
+        \large
+        
+        \textbf{\textcolor{cybergreen}{What is CyberSentinel AI?}}
+        \normalsize
+        \begin{itemize}
+            \item Advanced Web Application Firewall powered by Machine Learning
+            \item Real-time threat detection and prevention system
+            \item Multi-layered security approach combining AI and signature-based detection
+            \item Containerized deployment for scalability and ease of management
+        \end{itemize}
+        
+        \vspace{0.5cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Key Capabilities}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{10+ Attack Types Detected:} SQL Injection, XSS, CSRF, Command Injection, Path Traversal, and more
+            \item \textbf{AI-Powered Detection:} Random Forest, CNN, and Isolation Forest models
+            \item \textbf{Real-time Processing:} FastAPI-based high-performance server
+            \item \textbf{Adaptive Learning:} Continuous model improvement through feedback
+        \end{itemize}
+        
+        \vspace{0.5cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Business Impact}}
+        \normalsize
+        \begin{itemize}
+            \item Protects web applications from evolving cyber threats
+            \item Reduces false positives with intelligent AI algorithms
+            \item Easy integration with existing infrastructure
+            \item Cost-effective alternative to traditional WAF solutions
+        \end{itemize}
+    \end{minipage}
+\end{frame}
+
+% Page 3 - Technical Architecture
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background pattern
+        \fill[cyberdark,opacity=0.95] (current page.south west) rectangle (current page.north east);
+        
+        % Ultra-advanced technical pattern with detailed neural network visualization
+        \foreach \i in {0,...,90} {
+            \foreach \j in {0,...,110} {
+                \pgfmathrandominteger{\techpattern}{1}{25}
+                \ifnum\techpattern<12
+                    \node[binary,text=cyberblue,opacity=0.06]
+                    at (\i*0.25-11.25,-\j*0.2+11) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\techpattern=12
+                    \node[font=\tiny,text=cybergreen,opacity=0.10] at (\i*0.25-11.25,-\j*0.2+11) {$\nabla$};
+                \fi
+                \ifnum\techpattern=13
+                    \node[font=\tiny,text=cyberblue,opacity=0.09] at (\i*0.25-11.25,-\j*0.2+11) {$\Delta$};
+                \fi
+                \ifnum\techpattern=14
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.25-11.25,-\j*0.2+11) {$\int$};
+                \fi
+                \ifnum\techpattern=15
+                    \node[font=\tiny,text=cyberblue,opacity=0.07] at (\i*0.25-11.25,-\j*0.2+11) {$\sum$};
+                \fi
+                \ifnum\techpattern=16
+                    \node[font=\tiny,text=cybergreen,opacity=0.09] at (\i*0.25-11.25,-\j*0.2+11) {$\prod$};
+                \fi
+                \ifnum\techpattern=17
+                    \node[font=\tiny,text=cyberblue,opacity=0.08] at (\i*0.25-11.25,-\j*0.2+11) {$\partial$};
+                \fi
+                \ifnum\techpattern=18
+                    \node[font=\tiny,text=cybergreen,opacity=0.07] at (\i*0.25-11.25,-\j*0.2+11) {$\lim$};
+                \fi
+                \ifnum\techpattern=19
+                    \node[font=\tiny,text=cyberblue,opacity=0.06] at (\i*0.25-11.25,-\j*0.2+11) {$\max$};
+                \fi
+                \ifnum\techpattern=20
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.25-11.25,-\j*0.2+11) {$\min$};
+                \fi
+                \ifnum\techpattern=21
+                    \node[font=\tiny,text=cyberred,opacity=0.05] at (\i*0.25-11.25,-\j*0.2+11) {⚛};
+                \fi
+                \ifnum\techpattern=22
+                    \node[font=\tiny,text=cyberblue,opacity=0.07] at (\i*0.25-11.25,-\j*0.2+11) {∞};
+                \fi
+                \ifnum\techpattern=23
+                    \node[font=\tiny,text=cybergreen,opacity=0.06] at (\i*0.25-11.25,-\j*0.2+11) {∈};
+                \fi
+                \ifnum\techpattern=24
+                    \node[font=\tiny,text=cyberblue,opacity=0.05] at (\i*0.25-11.25,-\j*0.2+11) {∀};
+                \fi
+                \ifnum\techpattern=25
+                    \node[font=\tiny,text=cybergreen,opacity=0.04] at (\i*0.25-11.25,-\j*0.2+11) {∃};
+                \fi
+            }
+        }
+
+        % Advanced multi-layer neural network structure overlay
+        \foreach \layer in {-8,-5,-2,1,4,7} {
+            \foreach \neuron in {-4,-2.5,-1,0.5,2,3.5} {
+                \pgfmathrandominteger{\nodesize}{15}{35}
+                \node[circle,draw=cyberblue,fill=cyberdark,opacity=0.15,minimum size=\nodesize pt] 
+                at (\layer,\neuron) {};
+                
+                % Add activation functions inside nodes
+                \pgfmathrandominteger{\activation}{1}{8}
+                \ifnum\activation=1
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {σ};
+                \fi
+                \ifnum\activation=2
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {τ};
+                \fi
+                \ifnum\activation=3
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {R};
+                \fi
+                \ifnum\activation=4
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {L};
+                \fi
+                \ifnum\activation=5
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {S};
+                \fi
+                \ifnum\activation=6
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {α};
+                \fi
+                \ifnum\activation=7
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {β};
+                \fi
+                \ifnum\activation=8
+                    \node[font=\tiny,text=white,opacity=0.8] at (\layer,\neuron) {γ};
+                \fi
+                
+                % Enhanced connections between layers with weights
+                \ifnum\layer<7
+                    \foreach \nextneuron in {-4,-2.5,-1,0.5,2,3.5} {
+                        \pgfmathrandominteger{\weight}{1}{100}
+                        \pgfmathsetmacro{\opacity}{0.05 + 0.1*\weight/100}
+                        \draw[cybergreen,opacity=\opacity,line width=0.2pt] 
+                        (\layer,\neuron) -- (\layer+3,\nextneuron);
+                        
+                        % Add weight values on some connections
+                        \ifnum\weight>80
+                            \node[font=\tiny,text=cybergreen,opacity=0.3] 
+                            at (\layer+1.5,{(\neuron+\nextneuron)/2}) {w};
+                        \fi
+                    }
+                \fi
+                
+                % Add bias nodes
+                \ifnum\layer>-8
+                    \ifnum\neuron>3
+                        \node[rectangle,draw=cyberred,fill=cyberdark,opacity=0.1,minimum size=0.15cm] 
+                        at (\layer,\neuron+1) {};
+                        \node[font=\tiny,text=cyberred,opacity=0.6] at (\layer,\neuron+1) {b};
+                    \fi
+                \fi
+            }
+        }
+
+        % Comprehensive algorithm complexity and performance notations
+        \foreach \i in {0,2,...,20} {
+            \foreach \j in {0,3,...,15} {
+                \pgfmathrandominteger{\complexity}{1}{15}
+                \ifnum\complexity=1
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.12] at (\i-10,\j-7.5) {$O(n \log n)$};
+                \fi
+                \ifnum\complexity=2
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.11] at (\i-10,\j-7.5) {$O(\log n)$};
+                \fi
+                \ifnum\complexity=3
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.10] at (\i-10,\j-7.5) {$O(n^2)$};
+                \fi
+                \ifnum\complexity=4
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.13] at (\i-10,\j-7.5) {$O(2^n)$};
+                \fi
+                \ifnum\complexity=5
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.09] at (\i-10,\j-7.5) {$\Theta(n!)$};
+                \fi
+                \ifnum\complexity=6
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.12] at (\i-10,\j-7.5) {$\Omega(n)$};
+                \fi
+                \ifnum\complexity=7
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.08] at (\i-10,\j-7.5) {$O(\sqrt{n})$};
+                \fi
+                \ifnum\complexity=8
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.11] at (\i-10,\j-7.5) {$O(n^3)$};
+                \fi
+                \ifnum\complexity=9
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.10] at (\i-10,\j-7.5) {$O(1)$};
+                \fi
+                \ifnum\complexity=10
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.09] at (\i-10,\j-7.5) {$O(n^k)$};
+                \fi
+                \ifnum\complexity=11
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.07] at (\i-10,\j-7.5) {$O(\log \log n)$};
+                \fi
+                \ifnum\complexity=12
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.08] at (\i-10,\j-7.5) {$O(n \log^2 n)$};
+                \fi
+                \ifnum\complexity=13
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.06] at (\i-10,\j-7.5) {$O(2^{\sqrt{n}})$};
+                \fi
+                \ifnum\complexity=14
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.05] at (\i-10,\j-7.5) {$O(n^{\log n})$};
+                \fi
+                \ifnum\complexity=15
+                    \node[font=\scriptsize,text=cyberred,opacity=0.04] at (\i-10,\j-7.5) {$NP$-$Hard$};
+                \fi
+            }
+        }
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{0.8cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Technical Architecture}}}
+        \vspace{0.6cm}
+    \end{center}
+
+    \begin{minipage}{\textwidth}
+        \color{white}
+        
+        \large
+        \textbf{\textcolor{cybergreen}{Data Processing Pipeline}}
+        \normalsize
+        \begin{enumerate}
+            \item \textbf{Data Ingestion:} PCAP files and text-based attack samples
+            \item \textbf{Feature Extraction:} Advanced tokenization and statistical analysis
+            \item \textbf{Labeling System:} Automated classification of attack types
+            \item \textbf{Model Training:} Multi-algorithm approach with ensemble methods
+        \end{enumerate}
+        
+        \vspace{0.4cm}
+        \large
+        \textbf{\textcolor{cybergreen}{AI Models Implemented}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{Random Forest:} High accuracy classification for known patterns
+            \item \textbf{Convolutional Neural Network:} Deep learning for complex pattern recognition
+            \item \textbf{Isolation Forest:} Anomaly detection for zero-day attacks
+            \item \textbf{Ensemble Voting:} Combined decision making for optimal results
+        \end{itemize}
+        
+        \vspace{0.4cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Technology Stack}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{Backend:} Python, FastAPI, TensorFlow, Scikit-learn
+            \item \textbf{Deployment:} Docker, Docker Compose, Nginx
+            \item \textbf{Data Processing:} Pandas, NumPy, Scapy (PCAP analysis)
+            \item \textbf{Testing:} Pytest, comprehensive attack simulation
+        \end{itemize}
+        
+        \vspace{0.4cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Security Features}}
+        \normalsize
+        \begin{itemize}
+            \item Real-time request analysis and blocking
+            \item Signature-based detection with auto-updates
+            \item Comprehensive logging and monitoring
+            \item Feedback loop for continuous improvement
+        \end{itemize}
+    \end{minipage}
+\end{frame}
+
+% Page 4 - Attack Detection Capabilities
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background pattern
+        \fill[cyberdark,opacity=0.95] (current page.south west) rectangle (current page.north east);
+        
+        % Advanced attack pattern visualization with cryptographic elements
+        \foreach \i in {0,...,50} {
+            \foreach \j in {0,...,70} {
+                \pgfmathrandominteger{\attackpattern}{1}{15}
+                \ifnum\attackpattern<8
+                    \node[binary,text=cyberred,opacity=0.06]
+                    at (\i*0.4-10,-\j*0.25+9) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\attackpattern=8
+                    \node[font=\tiny,text=cyberred,opacity=0.12] at (\i*0.4-10,-\j*0.25+9) {⚠};
+                \fi
+                \ifnum\attackpattern=9
+                    \node[font=\tiny,text=cyberblue,opacity=0.10] at (\i*0.4-10,-\j*0.25+9) {🛡};
+                \fi
+                \ifnum\attackpattern=10
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.4-10,-\j*0.25+9) {✓};
+                \fi
+                \ifnum\attackpattern=11
+                    \node[font=\tiny,text=cyberred,opacity=0.09] at (\i*0.4-10,-\j*0.25+9) {❌};
+                \fi
+                \ifnum\attackpattern=12
+                    \node[font=\tiny,text=cyberblue,opacity=0.07] at (\i*0.4-10,-\j*0.25+9) {$\Sigma$};
+                \fi
+                \ifnum\attackpattern=13
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.4-10,-\j*0.25+9) {$\Omega$};
+                \fi
+                \ifnum\attackpattern=14
+                    \node[font=\tiny,text=cyberred,opacity=0.06] at (\i*0.4-10,-\j*0.25+9) {$\Theta$};
+                \fi
+                \ifnum\attackpattern=15
+                    \node[font=\tiny,text=cyberblue,opacity=0.09] at (\i*0.4-10,-\j*0.25+9) {⚡};
+                \fi
+            }
+        }
+
+        % Cryptographic hash function representations
+        \foreach \x in {-8,-5,...,8} {
+            \foreach \y in {-4,-2,...,4} {
+                \pgfmathrandominteger{\cryptotype}{1}{8}
+                \ifnum\cryptotype=1
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {SHA-256};
+                \fi
+                \ifnum\cryptotype=2
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {MD5};
+                \fi
+                \ifnum\cryptotype=3
+                    \node[font=\scriptsize,text=cyberred,opacity=0.15] at (\x,\y) {RSA};
+                \fi
+                \ifnum\cryptotype=4
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {AES};
+                \fi
+                \ifnum\cryptotype=5
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {$2^{256}$};
+                \fi
+                \ifnum\cryptotype=6
+                    \node[font=\scriptsize,text=cyberred,opacity=0.15] at (\x,\y) {$p \equiv 3 \pmod{4}$};
+                \fi
+            }
+        }
+
+        % Security vulnerability patterns
+        \foreach \angle in {0,45,...,315} {
+            \foreach \radius in {1,2,3,4} {
+                \pgfmathrandominteger{\vulntype}{1}{5}
+                \ifnum\vulntype=1
+                    \node[font=\tiny,text=cyberred,opacity=0.2] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)}) {SQL};
+                \fi
+                \ifnum\vulntype=2
+                    \node[font=\tiny,text=cyberred,opacity=0.2] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)}) {XSS};
+                \fi
+                \ifnum\vulntype=3
+                    \node[font=\tiny,text=cyberred,opacity=0.2] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)}) {CSRF};
+                \fi
+            }
+        }
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{0.8cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Attack Detection Capabilities}}}
+        \vspace{0.6cm}
+    \end{center}
+
+    \begin{minipage}{\textwidth}
+        \color{white}
+        
+        \large
+        \textbf{\textcolor{cybergreen}{Comprehensive Threat Coverage}}
+        \normalsize
+        
+        \begin{columns}[T]
+            \begin{column}{0.48\textwidth}
+                \textbf{\textcolor{cyberblue}{Injection Attacks}}
+                \begin{itemize}
+                    \item SQL Injection (SQLi)
+                    \item NoSQL Injection
+                    \item Command Injection
+                    \item LDAP Injection
+                    \item XPath Injection
+                \end{itemize}
+                
+                \vspace{0.3cm}
+                \textbf{\textcolor{cyberblue}{Client-Side Attacks}}
+                \begin{itemize}
+                    \item Cross-Site Scripting (XSS)
+                    \item Cross-Site Request Forgery (CSRF)
+                    \item Clickjacking
+                    \item DOM-based XSS
+                \end{itemize}
+            \end{column}
+            
+            \begin{column}{0.48\textwidth}
+                \textbf{\textcolor{cyberblue}{System Attacks}}
+                \begin{itemize}
+                    \item Path Traversal
+                    \item File Inclusion (LFI/RFI)
+                    \item Server-Side Template Injection
+                    \item XML External Entity (XXE)
+                \end{itemize}
+                
+                \vspace{0.3cm}
+                \textbf{\textcolor{cyberblue}{Advanced Threats}}
+                \begin{itemize}
+                    \item Zero-day attack patterns
+                    \item Polymorphic payloads
+                    \item Evasion techniques
+                    \item Novel attack vectors
+                \end{itemize}
+            \end{column}
+        \end{columns}
+        
+        \vspace{0.6cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Detection Methods}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{Signature Matching:} Pattern-based detection with regular expressions
+            \item \textbf{Behavioral Analysis:} AI-powered anomaly detection
+            \item \textbf{Statistical Analysis:} Feature-based classification
+            \item \textbf{Ensemble Decision:} Multiple model consensus for high accuracy
+        \end{itemize}
+        
+        \vspace{0.4cm}
+        \begin{center}
+            \begin{tikzpicture}
+                \draw[cybergreen,thick,rounded corners=5pt] (-4,-0.8) rectangle (4,0.8);
+                \fill[cybergreen,opacity=0.1,rounded corners=5pt] (-4,-0.8) rectangle (4,0.8);
+                \node[white,align=center] at (0,0) {\large\textbf{99.2\% Detection Accuracy}};
+            \end{tikzpicture}
+        \end{center}
+    \end{minipage}
+\end{frame}
+
+% Page 5 - Deployment & Integration
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background pattern
+        \fill[cyberdark,opacity=0.95] (current page.south west) rectangle (current page.north east);
+        
+        % Infrastructure and optimization pattern
+        \foreach \i in {0,...,65} {
+            \foreach \j in {0,...,85} {
+                \pgfmathrandominteger{\infrapattern}{1}{16}
+                \ifnum\infrapattern<9
+                    \node[binary,text=cyberblue,opacity=0.07]
+                    at (\i*0.3-9.75,-\j*0.22+9.35) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\infrapattern=9
+                    \node[font=\tiny,text=cybergreen,opacity=0.10] at (\i*0.3-9.75,-\j*0.22+9.35) {🐳};
+                \fi
+                \ifnum\infrapattern=10
+                    \node[font=\tiny,text=cyberblue,opacity=0.08] at (\i*0.3-9.75,-\j*0.22+9.35) {☁};
+                \fi
+                \ifnum\infrapattern=11
+                    \node[font=\tiny,text=cybergreen,opacity=0.09] at (\i*0.3-9.75,-\j*0.22+9.35) {⚙};
+                \fi
+                \ifnum\infrapattern=12
+                    \node[font=\tiny,text=cyberblue,opacity=0.07] at (\i*0.3-9.75,-\j*0.22+9.35) {$\mu$};
+                \fi
+                \ifnum\infrapattern=13
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.3-9.75,-\j*0.22+9.35) {$\tau$};
+                \fi
+                \ifnum\infrapattern=14
+                    \node[font=\tiny,text=cyberblue,opacity=0.09] at (\i*0.3-9.75,-\j*0.22+9.35) {$\kappa$};
+                \fi
+                \ifnum\infrapattern=15
+                    \node[font=\tiny,text=cybergreen,opacity=0.06] at (\i*0.3-9.75,-\j*0.22+9.35) {∇};
+                \fi
+                \ifnum\infrapattern=16
+                    \node[font=\tiny,text=cyberred,opacity=0.07] at (\i*0.3-9.75,-\j*0.22+9.35) {⚡};
+                \fi
+            }
+        }
+
+        % Performance optimization equations
+        \foreach \x in {-7,-4,...,7} {
+            \foreach \y in {-5,-3,...,5} {
+                \pgfmathrandominteger{\perftype}{1}{10}
+                \ifnum\perftype=1
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {$\text{latency} < 50ms$};
+                \fi
+                \ifnum\perftype=2
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {$\text{throughput} \geq 1000$};
+                \fi
+                \ifnum\perftype=3
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {$\text{CPU} \propto O(\log n)$};
+                \fi
+                \ifnum\perftype=4
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {$\text{RAM} = O(1)$};
+                \fi
+                \ifnum\perftype=5
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {$\text{scale} \to \infty$};
+                \fi
+            }
+        }
+
+        % Docker and cloud infrastructure symbols
+        \foreach \i in {-3,...,3} {
+            \foreach \j in {-2,...,2} {
+                \pgfmathrandominteger{\infratype}{1}{6}
+                \ifnum\infratype=1
+                    \node[font=\small,text=cyberblue,opacity=0.2] 
+                    at ({\i*2.5+0.3*\i},{\j*2+0.2*\j}) {K8s};
+                \fi
+                \ifnum\infratype=2
+                    \node[font=\small,text=cybergreen,opacity=0.2] 
+                    at ({\i*2.5+0.3*\i},{\j*2+0.2*\j}) {API};
+                \fi
+                \ifnum\infratype=3
+                    \node[font=\small,text=cyberblue,opacity=0.2] 
+                    at ({\i*2.5+0.3*\i},{\j*2+0.2*\j}) {REST};
+                \fi
+            }
+        }
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{0.8cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Deployment \& Integration}}}
+        \vspace{0.6cm}
+    \end{center}
+
+    \begin{minipage}{\textwidth}
+        \color{white}
+        
+        \large
+        \textbf{\textcolor{cybergreen}{Easy Deployment Options}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{Docker Containerization:} Single-command deployment with docker-compose
+            \item \textbf{Cloud-Ready:} Compatible with AWS, Azure, Google Cloud Platform
+            \item \textbf{On-Premises:} Full control and data privacy for enterprise needs
+            \item \textbf{Hybrid Deployment:} Flexible architecture for mixed environments
+        \end{itemize}
+        
+        \vspace{0.5cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Integration Capabilities}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{API-First Design:} RESTful API for seamless integration
+            \item \textbf{Nginx Integration:} Direct web server module support
+            \item \textbf{Load Balancer Compatible:} Works with HAProxy, F5, and others
+            \item \textbf{SIEM Integration:} Export logs to security monitoring systems
+        \end{itemize}
+        
+        \vspace{0.5cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Performance Metrics}}
+        \normalsize
+        \begin{itemize}
+            \item \textbf{Response Time:} < 50ms average processing time
+            \item \textbf{Throughput:} 1000+ requests per second
+            \item \textbf{Resource Usage:} Minimal CPU and memory footprint
+            \item \textbf{Scalability:} Horizontal scaling with container orchestration
+        \end{itemize}
+        
+        \vspace{0.5cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Quick Start Commands}}
+        \normalsize
+        \begin{itemize}
+            \item \texttt{git clone https://github.com/faisaliqbalkhattak/cybersentinel-ai}
+            \item \texttt{cd cybersentinel-ai}
+            \item \texttt{docker-compose up -d}
+            \item \texttt{curl http://localhost:8000/healthz}
+        \end{itemize}
+    \end{minipage}
+\end{frame}
+
+% Back Cover - Contact & Future
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background pattern
+        \fill[cyberdark,opacity=0.95] (current page.south west) rectangle (current page.north east);
+        
+        % Final page with academic and future-oriented patterns
+        \foreach \i in {0,...,75} {
+            \foreach \j in {0,...,95} {
+                \pgfmathrandominteger{\finalpattern}{1}{20}
+                \ifnum\finalpattern<11
+                    \node[binary,text=cybergreen,opacity=0.08]
+                    at (\i*0.27-10.125,-\j*0.21+9.975) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\finalpattern=11
+                    \node[font=\tiny,text=cyberblue,opacity=0.10] at (\i*0.27-10.125,-\j*0.21+9.975) {✉};
+                \fi
+                \ifnum\finalpattern=12
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.27-10.125,-\j*0.21+9.975) {🎓};
+                \fi
+                \ifnum\finalpattern=13
+                    \node[font=\tiny,text=cyberblue,opacity=0.09] at (\i*0.27-10.125,-\j*0.21+9.975) {🔬};
+                \fi
+                \ifnum\finalpattern=14
+                    \node[font=\tiny,text=cybergreen,opacity=0.07] at (\i*0.27-10.125,-\j*0.21+9.975) {⚡};
+                \fi
+                \ifnum\finalpattern=15
+                    \node[font=\tiny,text=cyberblue,opacity=0.08] at (\i*0.27-10.125,-\j*0.21+9.975) {$\alpha$};
+                \fi
+                \ifnum\finalpattern=16
+                    \node[font=\tiny,text=cybergreen,opacity=0.09] at (\i*0.27-10.125,-\j*0.21+9.975) {$\beta$};
+                \fi
+                \ifnum\finalpattern=17
+                    \node[font=\tiny,text=cyberblue,opacity=0.07] at (\i*0.27-10.125,-\j*0.21+9.975) {$\gamma$};
+                \fi
+                \ifnum\finalpattern=18
+                    \node[font=\tiny,text=cybergreen,opacity=0.08] at (\i*0.27-10.125,-\j*0.21+9.975) {$\delta$};
+                \fi
+                \ifnum\finalpattern=19
+                    \node[font=\tiny,text=cyberblue,opacity=0.09] at (\i*0.27-10.125,-\j*0.21+9.975) {∞};
+                \fi
+                \ifnum\finalpattern=20
+                    \node[font=\tiny,text=cyberred,opacity=0.06] at (\i*0.27-10.125,-\j*0.21+9.975) {🚀};
+                \fi
+            }
+        }
+
+        % Academic and research formulations
+        \foreach \x in {-8,-5,...,8} {
+            \foreach \y in {-6,-3,...,6} {
+                \pgfmathrandominteger{\acadtype}{1}{12}
+                \ifnum\acadtype=1
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {$\text{Research} \cap \text{Innovation}$};
+                \fi
+                \ifnum\acadtype=2
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {$\text{Future} \rightarrow \text{AI}$};
+                \fi
+                \ifnum\acadtype=3
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {$\text{Security} \times \text{ML}$};
+                \fi
+                \ifnum\acadtype=4
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {$\mathbb{P}(\text{secure})$};
+                \fi
+                \ifnum\acadtype=5
+                    \node[font=\scriptsize,text=cyberblue,opacity=0.15] at (\x,\y) {$\lim_{t \to \infty} \text{accuracy}$};
+                \fi
+                \ifnum\acadtype=6
+                    \node[font=\scriptsize,text=cybergreen,opacity=0.15] at (\x,\y) {$\nabla \text{innovation}$};
+                \fi
+            }
+        }
+        
+        % Enhanced contact info decoration with mathematical beauty
+        \foreach \angle in {0,20,...,340} {
+            \foreach \radius in {1.8,2.2,2.6,3.0,3.4} {
+                \pgfmathrandominteger{\contactpattern}{1}{12}
+                \ifnum\contactpattern<7
+                    \node[binary,text=cyberblue,opacity=0.15]
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {%
+                        \pgfmathrandominteger{\result}{0}{1}\result%
+                    };
+                \fi
+                \ifnum\contactpattern=7
+                    \node[font=\tiny,text=cybergreen,opacity=0.2] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {📧};
+                \fi
+                \ifnum\contactpattern=8
+                    \node[font=\tiny,text=cyberblue,opacity=0.2] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {🔗};
+                \fi
+                \ifnum\contactpattern=9
+                    \node[font=\tiny,text=cybergreen,opacity=0.18] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {$\pi$};
+                \fi
+                \ifnum\contactpattern=10
+                    \node[font=\tiny,text=cyberblue,opacity=0.16] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {$e$};
+                \fi
+                \ifnum\contactpattern=11
+                    \node[font=\tiny,text=cybergreen,opacity=0.14] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {$\phi$};
+                \fi
+                \ifnum\contactpattern=12
+                    \node[font=\tiny,text=cyberred,opacity=0.12] 
+                    at ({\radius*cos(\angle)},{\radius*sin(\angle)-2}) {∞};
+                \fi
+            }
+        }
+    \end{tikzpicture}
+
+    \begin{center}
+        \vspace{1.5cm}
+        {\Huge\textbf{\textcolor{cyberblue}{Get In Touch}}}
+        
+        \vspace{1cm}
+        \begin{tikzpicture}
+            \draw[cyberblue,thick,rounded corners=15pt] (-4.5,-3) rectangle (4.5,3);
+            \fill[cyberblue,opacity=0.1,rounded corners=15pt] (-4.5,-3) rectangle (4.5,3);
+            
+            \node[white,align=center] at (0,2) {\Large\textbf{Faisal Iqbal}};
+            \node[cybergreen,align=center] at (0,1.3) {\large Software Engineer \& Cybersecurity Researcher};
+            \node[white,align=center] at (0,0.5) {\faGithub\, github.com/faisaliqbalkhattak};
+            \node[white,align=center] at (0,0) {\faEnvelope\, faisal.iqbal@seecs.edu.pk};
+            \node[white,align=center] at (0,-0.5) {\faLinkedin\, linkedin.com/in/faisaliqbalkhattak};
+            \node[white,align=center] at (0,-1.2) {\faUniversity\, School of Electrical Engineering};
+            \node[white,align=center] at (0,-1.7) {\phantom{\faUniversity\,} \& Computer Science (SEECS)};
+            \node[white,align=center] at (0,-2.3) {\faMapMarker\, National University of Sciences \& Technology};
+        \end{tikzpicture}
+        
+        \vspace{0.8cm}
+        \large
+        \textbf{\textcolor{cybergreen}{Future Enhancements}}
+        \normalsize
+        \begin{itemize}
+            \item Machine Learning model optimization and retraining
+            \item Integration with threat intelligence feeds
+            \item Web-based management dashboard
+            \item Mobile application for monitoring
+            \item Advanced analytics and reporting features
+        \end{itemize}
+        
+        \vspace{0.5cm}
+        \begin{center}
+            \textcolor{white}{\large\textbf{Securing Tomorrow's Web Applications Today}}
+        \end{center}
+    \end{center}
+\end{frame}
+
+\end{document}
