@@ -1,0 +1,7 @@
+{
+  "n_train": 65732,
+  "n_attack": 12532,
+  "n_features": 82,
+  "trained_at": "2026-11-23 16:12:02",
+  "train_seconds": 92.4
+}

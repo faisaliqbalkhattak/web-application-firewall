@@ -1,33 +1,23 @@
-FROM tensorflow/tensorflow:2.16.1-gpu-jupyter AS base
+# ---- stage 1: train the ML models from the CSIC-2010 dataset -------------------------------
+FROM python:3.12-slim AS trainer
 WORKDIR /app
-
-# system deps
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends tshark cron && \
-    rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+COPY waf ./waf
+COPY data/csic2010 ./data/csic2010
+RUN python -m waf train
 
-# copy source
-COPY . .
-
-# initial offline training
-RUN python -m src.data.process_pcap  && \
-    python -m src.data.make_labels   && \
-    python -m src.features.build_features && \
-    python -m src.models.train_rf    && \
-    python -m src.models.train_cnn   && \
-    python -m src.models.train_isolation_forest
-
-# start cron for nightly retrain & signature update
-RUN echo "*/30 * * * * root /usr/local/bin/python -m src.models.retrain  >>/var/log/cron.log 2>&1" \
-    >> /etc/cron.d/retrain && \
-    echo "0 3 * * * root /usr/local/bin/python -m src.signatures.auto_update >>/var/log/cron.log 2>&1" \
-    >> /etc/cron.d/retrain && \
-    chmod 0644 /etc/cron.d/retrain && \
-    crontab /etc/cron.d/retrain
-
-# expose port
+# ---- stage 2: slim runtime image (no dataset) ----------------------------------------------
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY waf ./waf
+COPY demo_app ./demo_app
+COPY --from=trainer /app/models ./models
+RUN useradd -m waf && mkdir -p data && chown -R waf /app
+USER waf
+ENV WAF_UPSTREAM=http://shop:9000 PYTHONUNBUFFERED=1
 EXPOSE 8000
-CMD ["sh", "-c", "cron && uvicorn src.api.serve:app --host 0.0.0.0 --port 8000"]
+HEALTHCHECK --interval=15s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/__waf/api/health')"
+CMD ["python", "-m", "waf", "serve", "--host", "0.0.0.0", "--port", "8000"]

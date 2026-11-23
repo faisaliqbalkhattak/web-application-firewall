@@ -1,25 +1,17 @@
-version: '3.8'
+# docker compose up --build   ->  http://localhost:8000 (protected shop)   http://localhost:8000/__waf/ (dashboard)
 services:
+  shop:                       # the deliberately vulnerable demo application; only reachable through the WAF
+    build: .
+    command: ["python", "-m", "uvicorn", "demo_app.app:app", "--host", "0.0.0.0", "--port", "9000", "--log-level", "warning"]
+    expose: ["9000"]
   waf:
     build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./data:/app/data
-      - ./models:/app/models
+    depends_on: [shop]
+    ports: ["8000:8000"]
     environment:
-      - PYTHONUNBUFFERED=1
-    deploy:
-      replicas: 3
-  nginx:
-    image: nginx:latest
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
-    depends_on:
-      - waf
-  redis:
-    image: redis:latest
-    ports:
-      - "6379:6379"
+      WAF_UPSTREAM: http://shop:9000
+      WAF_MODE: block          # block | monitor
+      WAF_PARANOIA: "2"        # 1 relaxed, 2 balanced, 3 strict
+      WAF_RATE_LIMIT: "600"    # requests / minute / IP (0 = off)
+      # WAF_ADMIN_TOKEN: change-me   # protects config + clear endpoints
+    volumes: ["./data:/app/data"]    # audit log of blocked requests: data/events.jsonl
