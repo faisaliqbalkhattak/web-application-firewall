@@ -86,7 +86,7 @@ data/csic2010/  public CSIC-2010 HTTP dataset (training + evaluation)
 docs/           ARCHITECTURE.md and the original project presentation
 ```
 
-Design notes, fusion formula, and the reasoning behind every component: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Full explanation of the project (problem, architecture, UI, files, tests): [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md). Design notes and fusion formula: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Tech stack
 
