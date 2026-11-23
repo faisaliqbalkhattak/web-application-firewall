@@ -1,8 +1,0 @@
-{
-  "datasets": [
-    "data/raw/pcap/Thursday-WorkingHours.pcap",
-    "data/raw/pcap/Friday-WorkingHours.pcap",
-    "data/raw/txt/cisc_normalTraffic_test.txt",
-    "data/raw/txt/cisc_anomalousTraffic_test.txt"
-  ]
-}

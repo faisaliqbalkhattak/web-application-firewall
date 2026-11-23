@@ -1,0 +1,9 @@
+.git
+__pycache__
+*.pyc
+.pytest_cache
+models
+evaluation
+tests
+docs
+data/events.jsonl
