@@ -1,0 +1,359 @@
+\documentclass[9pt]{article}
+\usepackage[a4paper,landscape,margin=0cm]{geometry}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usepackage{pgf}
+\usepackage{pgffor}
+\usepackage{pgfmath}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\graphicspath{{./}{./presentation/}{../docs/img/}{./docs/img/}{../evaluation/results/}{./evaluation/results/}}
+
+\usetikzlibrary{patterns,backgrounds,shapes.geometric,calc,positioning,arrows.meta}
+
+% Custom colors for cybersecurity theme
+\definecolor{cyberdark}{RGB}{16,20,32}
+\definecolor{cyberpanelbg}{RGB}{23,30,48}
+\definecolor{cybercard}{RGB}{29,38,62}
+\definecolor{cyberborder}{RGB}{46,64,106}
+\definecolor{cyberblue}{RGB}{0,191,255}
+\definecolor{cybergreen}{RGB}{53,208,186}
+\definecolor{cyberlime}{RGB}{50,205,50}
+\definecolor{cyberred}{RGB}{255,92,122}
+\definecolor{cyberwarn}{RGB}{255,184,77}
+\definecolor{cybermuted}{RGB}{165,180,220}
+
+\pagecolor{cyberdark}
+\color{white}
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=1.15em,itemsep=2pt,topsep=2pt,parsep=0pt}
+
+\tikzset{
+    binary/.style={font=\tiny\ttfamily},
+    secbox/.style={
+        draw=cyberborder,
+        fill=cybercard,
+        fill opacity=0.93,
+        text opacity=1,
+        rounded corners=4pt,
+        line width=0.6pt,
+        inner sep=5.5pt,
+        text=white
+    },
+    flowbox/.style={
+        draw=cyberblue,
+        fill=cyberdark,
+        rounded corners=3pt,
+        line width=0.65pt,
+        text=white,
+        align=center,
+        font=\tiny\bfseries,
+        inner sep=2.8pt,
+        minimum height=0.56cm
+    },
+    flowarr/.style={-{Stealth[length=1.5mm]},line width=0.75pt,draw=cybergreen}
+}
+
+\newcommand{\bhead}[2]{%
+    {\color{cyberblue}\footnotesize\bfseries #1\ #2}\\[-2pt]
+    {\color{cyberborder}\rule{\linewidth}{0.4pt}}\\[2.5pt]%
+}
+
+\newcommand{\trifoldbg}[1]{%
+    \fill[cyberdark] (current page.south west) rectangle (current page.north east);
+    \foreach \i in {0,...,48} {
+        \foreach \j in {0,...,32} {
+            \node[binary,text=cyberlime,opacity=0.06]
+            at ([xshift=\i*0.62cm,yshift=-\j*0.65cm]current page.north west) {%
+                \pgfmathrandominteger{\result}{0}{1}\result%
+            };
+        }
+    }
+    \foreach \xstart/\xend in {0.35/9.55,10.25/19.45,20.15/29.35} {
+        \fill[cyberpanelbg,opacity=0.55,rounded corners=6pt]
+            ([xshift=\xstart cm,yshift=-0.45cm]current page.north west)
+            rectangle ([xshift=\xend cm,yshift=0.45cm]current page.south west);
+        \draw[cyberborder,opacity=0.65,line width=0.6pt,rounded corners=6pt]
+            ([xshift=\xstart cm,yshift=-0.45cm]current page.north west)
+            rectangle ([xshift=\xend cm,yshift=0.45cm]current page.south west);
+    }
+    \foreach \fx in {9.9,19.8} {
+        \draw[cyberblue,opacity=0.45,dashed,line width=0.7pt]
+            ([xshift=\fx cm,yshift=-0.15cm]current page.north west) --
+            ([xshift=\fx cm,yshift=0.15cm]current page.south west);
+        \node[font=\tiny,text=cybermuted,opacity=0.7] at ([xshift=\fx cm,yshift=-0.24cm]current page.north west) {\faCut};
+    }
+    \node[anchor=south east,font=\tiny,text=cybermuted,opacity=0.6] at ([xshift=-0.5cm,yshift=0.12cm]current page.south east) {#1};
+}
+
+\begin{document}
+% ============================================================================
+% SIDE 1 (OUTSIDE OF SINGLE A4 SHEET): [INSIDE FLAP | BACK COVER | FRONT COVER]
+% ============================================================================
+\noindent\strut
+\begin{tikzpicture}[remember picture,overlay]
+    \trifoldbg{Side 1 (Outside A4 Tri-Fold): Inside Flap | Back Cover | Front Cover}
+
+    % ---------------- LEFT PANEL (INSIDE FLAP): QUICK START & DEPLOYMENT -----
+    \node[anchor=north west,text width=8.55cm,inner sep=0pt] at ([xshift=0.68cm,yshift=-0.80cm]current page.north west) {%
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faTerminal}{Quick Start \& CLI Commands}
+                \scriptsize
+                Start the deliberately vulnerable demo shop (\texttt{:9000}), CyberSentinel WAF (\texttt{:8000}), and live dashboard in 3 commands:\\[3pt]
+                \texttt{\textcolor{cybergreen}{\$}\ pip install -r requirements.txt}\\
+                \texttt{\textcolor{cybergreen}{\$}\ python -m waf up}\\
+                \texttt{\textcolor{cybergreen}{\$}\ python -m pytest}\hfill{\tiny\textcolor{cybermuted}{\# 105 automated tests}}\\[4pt]
+                \textbf{\textcolor{cyberblue}{Additional CLI Modes:}}\\
+                \texttt{\textcolor{cyberblue}{\$}\ python -m waf serve --upstream http://app:3000 --workers 4}\\
+                \texttt{\textcolor{cyberblue}{\$}\ python -m waf check "/search?q=' OR 1=1--"}\\
+                \texttt{\textcolor{cyberblue}{\$}\ python -m waf train}\hfill{\tiny\textcolor{cybermuted}{\# Retrain ML (\textasciitilde 92s)}}\\
+                \texttt{\textcolor{cyberblue}{\$}\ python -m waf eval}\hfill{\tiny\textcolor{cybermuted}{\# Full 5-part report}}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faDocker}{Containerized Deployment \& Tech Stack}
+                \scriptsize
+                \begin{itemize}
+                    \item \textbf{Two-Stage Dockerfile:} Stage 1 trains ML models from \texttt{data/csic2010}; Stage 2 ships a slim non-root \texttt{python:3.12-slim} runtime with \texttt{HEALTHCHECK}.
+                    \item \textbf{Docker Compose:} Isolates \texttt{shop:9000} behind \texttt{waf:8000} and persists blocked events to \texttt{./data/events.jsonl}.
+                    \item \textbf{Environment Config:} \texttt{WAF\_UPSTREAM}, \texttt{WAF\_MODE} (\texttt{block}|\texttt{monitor}), \texttt{WAF\_PARANOIA} (\texttt{1..3}), \texttt{WAF\_RATE\_LIMIT}, \texttt{WAF\_ADMIN\_TOKEN}, \texttt{WAF\_TRUST\_PROXY}.
+                    \item \textbf{Lean CPU Stack:} Python 3.12 $\cdot$ FastAPI $\cdot$ Uvicorn $\cdot$ \texttt{httpx} $\cdot$ \texttt{scikit-learn} $\cdot$ NumPy/SciPy $\cdot$ Vanilla Canvas UI (\textit{no GPU/TensorFlow required}).
+                \end{itemize}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faLock}{WAF Self-Protection \& Hardening}
+                \scriptsize
+                \begin{itemize}
+                    \item \textbf{Memory \& DoS Caps:} 16 KB per field, 256 KB body inspection window, 8 MB hard limit (\texttt{HTTP 413}).
+                    \item \textbf{Abuse Controls:} Sliding-window per-IP Rate Limiter (\texttt{HTTP 429}), \texttt{X-Admin-Token} on mutating APIs, and ReDoS regex timing verification.
+                \end{itemize}
+            };
+        \end{tikzpicture}
+    };
+
+    % ---------------- CENTER PANEL (BACK COVER): AUTHOR, CONTACT & ROADMAP ---
+    \node[anchor=north west,text width=8.55cm,inner sep=0pt] at ([xshift=10.58cm,yshift=-0.80cm]current page.north west) {%
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm,align=center] {%
+                {\small\bfseries\textcolor{cyberblue}{\faIcon{id-badge}\ Developer \& Contact}}\\[4pt]
+                \includegraphics[width=2.7cm,height=3.2cm,keepaspectratio]{mypic.jpeg}\\[4pt]
+                {\normalsize\bfseries\textcolor{white}{Faisal Iqbal (BESE-14)}}\\[1pt]
+                {\scriptsize\textcolor{cybergreen}{B.E. Software Engineering $\cdot$ Information Security}}\\[2pt]
+                {\scriptsize\textcolor{cybermuted}{School of Electrical Engineering \& Computer Science (SEECS)\\National University of Sciences \& Technology (NUST)}}\\[4pt]
+                {\scriptsize \textcolor{cybergreen}{\faGithub}\ \textcolor{white}{\texttt{github.com/faisaliqbalkhattak}}}\\[1.5pt]
+                {\scriptsize \textcolor{cyberblue}{\faLinkedin}\ \textcolor{white}{\texttt{linkedin.com/in/faisaliqbalkhattak}}}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faRoad}{Limitations \& Future Roadmap}
+                \scriptsize
+                \begin{itemize}
+                    \item \textbf{Current Scope:} Request-side inspection over HTTP; ML trained on CSIC-2010 + synthetic benign traffic while broader modern families are enforced via 151 rules.
+                    \item \textbf{Next Enhancements:}
+                    \begin{itemize}
+                        \item One-click false-positive feedback loop for active retraining
+                        \item Visual custom rule builder inside \texttt{/\_\_waf/} dashboard
+                        \item Outbound HTTP response inspection (Data Leak Prevention)
+                        \item WebSocket proxying, TLS termination \& Redis cluster stats
+                    \end{itemize}
+                \end{itemize}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[draw=cybergreen,fill=cybercard,text=white,rounded corners=4pt,inner sep=5pt,text width=8.25cm,align=center] {%
+                {\scriptsize\bfseries\textcolor{cybergreen}{Open Control API \& Interactive Docs}}\\[1.5pt]
+                {\tiny\textcolor{cybermuted}{\texttt{GET /\_\_waf/api/\{health,stats,events,rules,config\}} $\cdot$ \texttt{POST /\_\_waf/api/inspect} $\cdot$ \texttt{/\_\_waf/docs}}}
+            };
+        \end{tikzpicture}
+    };
+
+    % ---------------- RIGHT PANEL (FRONT COVER): HERO COVER ------------------
+    \node[anchor=north west,text width=8.55cm,inner sep=0pt] at ([xshift=20.48cm,yshift=-1.15cm]current page.north west) {%
+        \begin{center}
+            \begin{tikzpicture}
+                \draw[cyberblue,line width=1.4pt] (0,1.2) -- (1.05,0.8) -- (1.05,-0.1) .. controls (1.05,-0.8) and (0.45,-1.25) .. (0,-1.45) .. controls (-0.45,-1.25) and (-1.05,-0.8) .. (-1.05,-0.1) -- (-1.05,0.8) -- cycle;
+                \fill[cyberblue,opacity=0.14] (0,1.2) -- (1.05,0.8) -- (1.05,-0.1) .. controls (1.05,-0.8) and (0.45,-1.25) .. (0,-1.45) .. controls (-0.45,-1.25) and (-1.05,-0.8) .. (-1.05,-0.1) -- (-1.05,0.8) -- cycle;
+                \node[font=\huge,text=cybergreen] at (0,-0.05) {\faIcon{shield-alt}};
+            \end{tikzpicture}\\[8pt]
+
+            {\scriptsize\textcolor{cybergreen}{\textbf{NEXT-GENERATION HYBRID WEB SECURITY}}}\\[4pt]
+            {\Huge\textbf{\textcolor{white}{CyberSentinel}}}\\[3pt]
+            {\LARGE\textbf{\textcolor{cyberblue}{WAF v2.0}}}\\[6pt]
+            {\small\textcolor{cybergreen}{151 Evasion-Aware Signature Rules\\+ 3-Model Machine Learning Ensemble}}\\[5pt]
+            {\scriptsize\textcolor{cybermuted}{Transparent Reverse Proxy $\cdot$ Explainable Verdicts $\cdot$ Live Attack Lab}}\\[12pt]
+
+            \begin{tikzpicture}
+                \node[draw=cyberblue,fill=cybercard,text=white,rounded corners=4pt,minimum width=3.85cm,minimum height=1.15cm,align=center] at (-2.05,0.75)
+                    {{\large\textbf{\textcolor{cybergreen}{151 Rules}}}\\[-1pt]{\tiny\textcolor{cybermuted}{19 Threat Categories}}};
+                \node[draw=cyberblue,fill=cybercard,text=white,rounded corners=4pt,minimum width=3.85cm,minimum height=1.15cm,align=center] at (2.05,0.75)
+                    {{\large\textbf{\textcolor{cybergreen}{3.20 ms}}}\\[-1pt]{\tiny\textcolor{cybermuted}{p50 CPU Inspection}}};
+                \node[draw=cyberblue,fill=cybercard,text=white,rounded corners=4pt,minimum width=3.85cm,minimum height=1.15cm,align=center] at (-2.05,-0.65)
+                    {{\large\textbf{\textcolor{cybergreen}{100\%}}}\\[-1pt]{\tiny\textcolor{cybermuted}{Live Exploit Prevention}}};
+                \node[draw=cyberblue,fill=cybercard,text=white,rounded corners=4pt,minimum width=3.85cm,minimum height=1.15cm,align=center] at (2.05,-0.65)
+                    {{\large\textbf{\textcolor{cybergreen}{0.00\% FPR}}}\\[-1pt]{\tiny\textcolor{cybermuted}{Frozen Blind Hold-Out}}};
+            \end{tikzpicture}\\[14pt]
+
+            \begin{tikzpicture}
+                \node[draw=cyberborder,fill=cybercard,text=white,rounded corners=5pt,inner sep=7pt,text width=7.9cm,align=center] {%
+                    {\footnotesize\textbf{\textcolor{white}{Developed by Faisal Iqbal (BESE-14)}}}\\[2pt]
+                    {\scriptsize\textcolor{cyberblue}{School of Electrical Engineering \& Computer Science (SEECS)}}\\
+                    {\scriptsize\textcolor{cybermuted}{National University of Sciences \& Technology (NUST)}}
+                };
+            \end{tikzpicture}
+        \end{center}
+    };
+\end{tikzpicture}
+
+\newpage
+% ============================================================================
+% SIDE 2 (INSIDE SPREAD OF SINGLE A4 SHEET): [OVERVIEW | ARCHITECTURE | EVAL]
+% ============================================================================
+\noindent\strut
+\begin{tikzpicture}[remember picture,overlay]
+    \trifoldbg{Side 2 (Inside A4 Tri-Fold): Overview \& Evasion Defense | Hybrid Architecture \& ML | Dashboard \& Evaluation}
+
+    % ---------------- INSIDE LEFT: PROBLEM, EVASION & DEMO TARGET ------------
+    \node[anchor=north west,text width=8.55cm,inner sep=0pt] at ([xshift=0.68cm,yshift=-0.80cm]current page.north west) {%
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faBullseye}{Why Hybrid Web Application Security?}
+                \scriptsize
+                \begin{itemize}
+                    \item \textbf{Rules Alone Miss Evasions \& Zero-Days:} Signature-only WAFs fail on malformed anomalies (20.9\% recall on CSIC-2010) and encoded payloads.
+                    \item \textbf{ML Alone Lacks Explainability:} Pure-ML models require training data for every new CVE and offer no rule-level audit trail.
+                    \item \textbf{CyberSentinel Hybrid Gateway:} Fuses 151 explainable signatures with a 3-model statistical/lexical ML ensemble inside a transparent FastAPI reverse proxy (\texttt{:8000}).
+                \end{itemize}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faIcon{unlock-alt}}{Multi-Layer Decoding \& 4 Matching Views}
+                \scriptsize
+                Extracts path, query, form/JSON/XML bodies, and \texttt{User-Agent}/\texttt{Referer}/\texttt{Cookie}/\texttt{X-*} headers; applies up to \textbf{4 decoding passes} (URL \texttt{\%XX}, HTML entities, \texttt{\textbackslash uXXXX}/\texttt{\%uXXXX}, null-byte removal):
+                \begin{itemize}
+                    \item \textbf{\texttt{r} (Raw):} Catches overlong UTF-8 \& 3+ layer encoding evasions.
+                    \item \textbf{\texttt{d} (Decoded):} Preserves line breaks for CRLF header injection.
+                    \item \textbf{\texttt{c} (Canonical):} Lower-cased, SQL comments $\rightarrow$ space.
+                    \item \textbf{\texttt{n} (Comment-Stripped):} Collapses \texttt{UN/**/ION} $\rightarrow$ \texttt{union}.
+                \end{itemize}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faIcon{shopping-bag}}{Live Target: Vulnerable \texttt{ShopDemo} (\texttt{:9000})}
+                \scriptsize
+                Included target web shop with \textbf{real SQLite SQLi} (\texttt{/product}, \texttt{/login}), \textbf{reflected/stored XSS}, \textbf{path traversal} (\texttt{secret.txt}), \textbf{NoSQL operator bypass}, and simulated shell/SSRF/XXE sinks emitting \texttt{<!--EXPLOITED:type-->} proof markers.\\[3pt]
+                \textcolor{cybergreen}{\textbf{Live Modes:}} Toggle \textbf{Block} (403) vs. \textbf{Monitor} (\texttt{monitored-attack}) and \textbf{Paranoia 1/2/3} (thresholds \texttt{0.65 / 0.50 / 0.35}) in real time.
+            };
+        \end{tikzpicture}
+    };
+
+    % ---------------- INSIDE CENTER: PIPELINE, ML ENSEMBLE & 19 CATEGORIES ---
+    \node[anchor=north west,text width=8.55cm,inner sep=0pt] at ([xshift=10.58cm,yshift=-0.80cm]current page.north west) {%
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faIcon{project-diagram}}{Reverse-Proxy Inspection Pipeline}
+                \begin{center}
+                    \begin{tikzpicture}[scale=0.90,transform shape]
+                        \node[flowbox,minimum width=2.25cm] (in) at (0,1.40) {1. HTTP Request\\{\tiny Path, Query, Body}};
+                        \node[flowbox,minimum width=2.25cm] (dec) at (2.95,1.40) {2. 4-Layer Decode\\{\tiny 4 Views + Headers}};
+                        \node[flowbox,minimum width=2.25cm,draw=cyberwarn] (rul) at (5.90,1.40) {3. 151 Rules\\{\tiny Noisy-OR (19 Cats)}};
+                        \node[flowbox,minimum width=2.25cm,draw=cybergreen] (ml) at (5.90,0.28) {4. 3-Model ML\\{\tiny 82 Feats + n-grams}};
+                        \node[flowbox,minimum width=2.25cm] (fus) at (2.95,0.28) {5. Score Fusion\\{\tiny No-Data Guard}};
+                        \node[flowbox,minimum width=2.25cm,draw=cyberred] (out) at (0,0.28) {6. 403 / Proxy\\{\tiny httpx + JSONL}};
+                        \draw[flowarr] (in) -- (dec);
+                        \draw[flowarr] (dec) -- (rul);
+                        \draw[flowarr,draw=cyberwarn] (rul) -- (ml);
+                        \draw[flowarr] (ml) -- (fus);
+                        \draw[flowarr] (fus) -- (out);
+                    \end{tikzpicture}
+                \end{center}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faBrain}{3-Model ML Ensemble \& \texttt{fastinfer.py} (0.3 ms)}
+                \scriptsize
+                Trained on \textbf{65,732 requests} (CSIC-2010 + 17,200 synthetic benign) over site-agnostic \texttt{path\_shape} (\texttt{/seg/seg}) + \textbf{82 numeric features} (60 lexical entropy/ratio/keyword stats + 22 rule scores):
+                \begin{itemize}
+                    \item \textbf{Char 2--5-gram TF-IDF + Logistic Regression ($w=0.45$):} 250k n-grams (\textbf{0.969 AUC}).
+                    \item \textbf{HistGradientBoosting ($w=0.45$):} 250 trees on 82 features (\textbf{0.980 AUC}).
+                    \item \textbf{IsolationForest ($w=0.10$):} Benign-only zero-day novelty detector.
+                    \item \textbf{Fusion:} $\text{score} = \max(p_{\text{ml}}, \tfrac{s_{\text{rule}}+p_{\text{ml}}}{2}, s_{\text{rule}}\text{ if }\ge 0.85)$ + no-data guard (\texttt{0.45} cap).
+                \end{itemize}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faIcon{shield-alt}}{19 Attack Categories Covered (151 Rules)}
+                \scriptsize
+                \textbf{\textcolor{cybergreen}{Injection:}} SQLi $\cdot$ NoSQLi $\cdot$ OS Cmd $\cdot$ Code/RCE $\cdot$ SSTI $\cdot$ LDAP/XPath $\cdot$ CRLF\\[2pt]
+                \textbf{\textcolor{cybergreen}{Web/File/SSRF:}} XSS $\cdot$ Path Traversal/LFI $\cdot$ SSI $\cdot$ SSRF $\cdot$ XXE $\cdot$ Deserialization $\cdot$ Prototype Pollution\\[2pt]
+                \textbf{\textcolor{cybergreen}{Exploits/Ops:}} Log4Shell/OGNL/Shellshock $\cdot$ Scanners $\cdot$ Overflow $\cdot$ Recon $\cdot$ Protocol
+            };
+        \end{tikzpicture}
+    };
+
+    % ---------------- INSIDE RIGHT: UI SCREENSHOTS & BENCHMARK RESULTS -------
+    \node[anchor=north west,text width=8.55cm,inner sep=0pt] at ([xshift=20.48cm,yshift=-0.80cm]current page.north west) {%
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faDesktop}{Live Dashboard \& 16-Preset Attack Lab (\texttt{/\_\_waf/})}
+                \centering
+                \includegraphics[width=4.05cm,height=2.85cm,keepaspectratio]{dashboard.jpg}\hfill
+                \includegraphics[width=3.95cm,height=2.85cm,keepaspectratio]{attack-lab.jpg}\\[2pt]
+                {\tiny\textcolor{cybermuted}{Left: Live traffic KPIs, 6-min chart \& event log $\cdot$ Right: Attack Lab score meters \& rule chips}}
+            };
+        \end{tikzpicture}
+        \vspace{4pt}
+
+        \begin{tikzpicture}
+            \node[secbox,text width=8.25cm] {%
+                \bhead{\faIcon{check-circle}}{5-Part Reproducible Evaluation Results}
+                \scriptsize
+                \renewcommand{\arraystretch}{1.18}
+                \begin{tabular}{@{}p{3.05cm} >{\color{cybergreen}\bfseries}c >{\color{cyberblue}\bfseries}c c@{}}
+                    \toprule
+                    \textbf{\textcolor{white}{Evaluation Suite}} & \textbf{\textcolor{white}{Recall}} & \textbf{\textcolor{white}{F1}} & \textbf{\textcolor{white}{FPR}} \\
+                    \midrule
+                    \textbf{Blind Hold-Out} (270) & 95.51\% & 97.70\% & \textcolor{cybergreen}{\textbf{0.00\%}} \\
+                    \textbf{Live HTTP Shop} (3,316) & 99.29\% & 99.55\% & \textcolor{cybergreen}{\textbf{0.09\%}} \\
+                    \textbf{CSIC-2010 Payload} (25.8k) & 98.82\% & 97.96\% & 1.79\% \\
+                    \textbf{Self-Made Corpus} (3,046) & 99.90\% & 99.85\% & 0.10\% \\
+                    \bottomrule
+                \end{tabular}\\[3.5pt]
+                \begin{itemize}
+                    \item \textbf{100\% Exploit Prevention:} All \textbf{295 working exploits} against unprotected \texttt{ShopDemo} reduced to \textbf{0} through CyberSentinel WAF.
+                    \item \textbf{CSIC-2010 ROC-AUC:} \textbf{0.9988} on data-carrying requests (\textbf{0.9867} all).
+                    \item \textbf{Low Latency:} \textbf{3.20 ms p50} (\textbf{5.03 ms p95}, \textbf{6.43 ms p99}) in-process inspection; \textbf{+6.98 ms} end-to-end HTTP overhead; \textbf{\textasciitilde 134 req/s/worker}.
+                \end{itemize}
+            };
+        \end{tikzpicture}
+    };
+\end{tikzpicture}
+\end{document}
